@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhartiya Mausam App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="app-title">
+                <span class="weather-icon">🌤️</span>
+                Indian Weather
+            </h1>
+            <p class="app-subtitle">Real-time weather information across India</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="cityInput" 
+                        placeholder="Enter Indian city name (e.g., Mumbai, Delhi, Bangalore)"
+                        class="city-input"
+                        autocomplete="off"
+                    >
+                    <button id="searchBtn" class="search-btn">
+                        <span class="search-icon">🔍</span>
+                        Search
+                    </button>
+                    <button id="locationBtn" class="location-btn" title="Use current location">
+                        <span class="location-icon">📍</span>
+                    </button>
+                </div>
+                <div id="suggestions" class="suggestions"></div>
+            </section>
+
+            <!-- Loading Spinner -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error" class="error hidden">
+                <div class="error-icon">⚠️</div>
+                <p id="errorMessage"></p>
+                <button id="retryBtn" class="retry-btn">Try Again</button>
+            </div>
+
+            <!-- Weather Display -->
+            <section id="weatherDisplay" class="weather-display hidden">
+                <!-- Current Weather Card -->
+                <div class="weather-card current-weather">
+                    <div class="weather-header">
+                        <div class="location-info">
+                            <h2 id="cityName" class="city-name"></h2>
+                            <p id="countryName" class="country-name"></p>
+                            <p id="currentTime" class="current-time"></p>
+                        </div>
+                        <div class="weather-icon-large">
+                            <img id="weatherIcon" src="" alt="Weather condition" class="weather-img">
+                        </div>
+                    </div>
+                    
+                    <div class="temperature-section">
+                        <div class="main-temp">
+                            <span id="temperature" class="temperature"></span>
+                            <span class="temp-unit">°C</span>
+                        </div>
+                        <div class="feels-like">
+                            Feels like <span id="feelsLike"></span>°C
+                        </div>
+                        <div class="weather-description">
+                            <span id="weatherDescription"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weather Details Grid -->
+                <div class="weather-details">
+                    <div class="detail-card">
+                        <div class="detail-icon">💧</div>
+                        <div class="detail-content">
+                            <span class="detail-label">Humidity</span>
+                            <span id="humidity" class="detail-value"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <div class="detail-icon">💨</div>
+                        <div class="detail-content">
+                            <span class="detail-label">Wind Speed</span>
+                            <span id="windSpeed" class="detail-value"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <div class="detail-icon">👁️</div>
+                        <div class="detail-content">
+                            <span class="detail-label">Visibility</span>
+                            <span id="visibility" class="detail-value"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <div class="detail-icon">🌡️</div>
+                        <div class="detail-content">
+                            <span class="detail-label">Pressure</span>
+                            <span id="pressure" class="detail-value"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <div class="detail-icon">🌅</div>
+                        <div class="detail-content">
+                            <span class="detail-label">Sunrise</span>
+                            <span id="sunrise" class="detail-value"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <div class="detail-icon">🌇</div>
+                        <div class="detail-content">
+                            <span class="detail-label">Sunset</span>
+                            <span id="sunset" class="detail-value"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Weather data provided by OpenWeatherMap | Time in IST</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
